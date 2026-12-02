@@ -1,9 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RE:BEAT</title><meta name="theme-color" content="#101418"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><style>*{box-sizing:border-box}body{margin:0;background:#101418;color:#eee;font:16px system-ui}main{max-width:540px;margin:auto;padding:18px}h1{margin:0;color:#65dfb4;letter-spacing:3px}small{color:#aab5bd}section{background:#1c232a;border-radius:16px;padding:15px;margin:12px 0}button,select,input{font:inherit;color:inherit;background:#303b45;border:1px solid #46535d;border-radius:9px;padding:10px}button{cursor:pointer}button.on{background:#28644f;border-color:#65dfb4}label{display:block;margin:10px 0}input[type=number]{width:85px} .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#stage{position:relative;aspect-ratio:1;background:#080b0e;border-radius:18px;max-height:65vh;margin:auto;overflow:hidden} .dot{position:absolute;border-radius:50%;background:#263039;transform:translate(-50%,-50%);width:16%;aspect-ratio:1}#center{width:46%;left:50%;top:50%}#fix{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#77838b}#start{background:#65dfb4;color:#10231c;font-weight:bold;flex:1}#stage:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0}#stage:fullscreen .dot{width:min(16vw,16vh)}#stage:fullscreen #center{width:min(46vw,46vh)}#exit{position:absolute;bottom:8px;right:8px;z-index:2}#stats{text-align:center;font-size:22px;font-variant-numeric:tabular-nums}.sw{display:inline-flex;align-items:center;gap:4px;margin:4px}.sw i{width:15px;height:15px;border-radius:50%} [hidden]{display:none!important}#stage.color-mode{background:#000}#stage.color-mode #center{display:none!important}#stage:fullscreen{aspect-ratio:auto;margin:0}#stage.color-mode:fullscreen #exit{opacity:.65;background:#15191e;color:white} </style><main><h1>RE:BEAT</h1><small>THERAPY · VISUAL REACTION</small><section><div class="row" id="modes"></div><div id="stage"><div id="center" class="dot"></div><div id="fix">+</div><button id="exit" hidden>전체 화면 종료</button></div><p id="stats">00:00 · 0회</p><div class="row"><button id="start">시작</button><button id="reset">초기화</button><button id="full">전체 화면</button></div></section><section><label>BPM <input id="bpm" type="number" min="10" max="180" value="30"> <span id="interval"></span></label><div class="row" id="presets"></div><label>점등 시간 <input id="duration" type="number" min="100" max="10000" step="100" value="500"> ms</label><label>간격 <select id="timing"><option value="fixed">일정 (BPM)</option><option value="random">무작위</option></select></label><div id="range" hidden><label>최소 <input id="min" type="number" min="0.5" max="60" step="0.5" value="1"> 초 / 최대 <input id="max" type="number" min="0.5" max="60" step="0.5" value="3"> 초</label></div><label>신호 순서 <select id="order"><option value="random">무작위</option><option value="sequence">순차</option></select></label><label><input id="sound" type="checkbox"> 소리 <input id="visual" type="checkbox" checked> 시각 신호</label></section><section id="colors"><b>색상 선택</b><div class="row"><button id="three">3색</button><button id="five">5색</button></div><div id="palette"></div></section><section id="directions"><b>방향 선택</b><div class="row"><button id="all">8방향</button><button id="four">4방향</button></div><div id="choices" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px"></div></section><small>점멸 신호에 맞춰 지정된 동작을 수행하세요. 전체 화면 색상 점멸은 최대 120 BPM으로 제한됩니다. 광과민성 발작 병력이 있는 경우 사용하지 마세요. 횟수는 신호 수이며 실제 반응 횟수는 아닙니다.</small><section aria-label="앱 버전" style="font-size:14px">
-  <div class="row"><span>현재 버전 <strong id="app-version">1.1.0</strong></span>
-  <button type="button" id="check-update">업데이트 확인</button>
-  <button type="button" id="open-update" hidden>최신 버전 열기</button></div>
-  <small id="update-status" role="status"></small>
-</section></main><script>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RE:BEAT</title><meta name="theme-color" content="#101418"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><style>*{box-sizing:border-box}body{margin:0;background:#101418;color:#eee;font:16px system-ui}main{max-width:540px;margin:auto;padding:18px}h1{margin:0;color:#65dfb4;letter-spacing:3px}small{color:#aab5bd}section{background:#1c232a;border-radius:16px;padding:15px;margin:12px 0}button,select,input{font:inherit;color:inherit;background:#303b45;border:1px solid #46535d;border-radius:9px;padding:10px}button{cursor:pointer}button.on{background:#28644f;border-color:#65dfb4}label{display:block;margin:10px 0}input[type=number]{width:85px} .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#stage{position:relative;aspect-ratio:1;background:#080b0e;border-radius:18px;max-height:65vh;margin:auto;overflow:hidden} .dot{position:absolute;border-radius:50%;background:#263039;transform:translate(-50%,-50%);width:16%;aspect-ratio:1}#center{width:46%;left:50%;top:50%}#fix{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#77838b}#start{background:#65dfb4;color:#10231c;font-weight:bold;flex:1}#stage:fullscreen{width:100vw;height:100vh;max-height:none;border-radius:0}#stage:fullscreen .dot{width:min(16vw,16vh)}#stage:fullscreen #center{width:min(46vw,46vh)}#exit{position:absolute;bottom:8px;right:8px;z-index:2}#stats{text-align:center;font-size:22px;font-variant-numeric:tabular-nums}.sw{display:inline-flex;align-items:center;gap:4px;margin:4px}.sw i{width:15px;height:15px;border-radius:50%} [hidden]{display:none!important}#stage.color-mode{background:#000}#stage.color-mode #center{display:none!important}#stage:fullscreen{aspect-ratio:auto;margin:0}#stage.color-mode:fullscreen #exit{opacity:.65;background:#15191e;color:white} </style><main><h1>RE:BEAT <small id="app-version" aria-label="버전 1.1.3" style="font-size:12px;font-weight:400;letter-spacing:0;white-space:nowrap">v1.1.3</small></h1><small>THERAPY · VISUAL REACTION</small><section><div class="row" id="modes"></div><div id="stage"><div id="center" class="dot"></div><div id="fix">+</div><button id="exit" hidden>전체 화면 종료</button></div><p id="stats">00:00 · 0회</p><div class="row"><button id="start">시작</button><button id="reset">초기화</button><button id="full">전체 화면</button></div></section><section><label>BPM <input id="bpm" type="number" min="10" max="180" value="30"> <span id="interval"></span></label><div class="row" id="presets"></div><label>점등 시간 <input id="duration" type="number" min="100" max="10000" step="100" value="500"> ms</label><label>간격 <select id="timing"><option value="fixed">일정 (BPM)</option><option value="random">무작위</option></select></label><div id="range" hidden><label>최소 <input id="min" type="number" min="0.5" max="60" step="0.5" value="1"> 초 / 최대 <input id="max" type="number" min="0.5" max="60" step="0.5" value="3"> 초</label></div><label>신호 순서 <select id="order"><option value="random">무작위</option><option value="sequence">순차</option></select></label><label><input id="sound" type="checkbox"> 소리 <input id="visual" type="checkbox" checked> 시각 신호</label></section><section id="colors"><b>색상 선택</b><div class="row"><button id="three">3색</button><button id="five">5색</button></div><div id="palette"></div></section><section id="directions"><b>방향 선택</b><div class="row"><button id="all">8방향</button><button id="four">4방향</button></div><div id="choices" style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px"></div></section><small>점멸 신호에 맞춰 지정된 동작을 수행하세요. 전체 화면 색상 점멸은 최대 120 BPM으로 제한됩니다. 광과민성 발작 병력이 있는 경우 사용하지 마세요. 횟수는 신호 수이며 실제 반응 횟수는 아닙니다.</small></main><script>
 let stickBuffer;
 
 function playStick() {
@@ -27,7 +22,7 @@ function playStick() {
       ) * Math.exp(-t / 0.0036);
       const attack = Math.min(1, t / 0.00035);
       const fade = Math.min(1, (samples.length - 1 - i) / (rate * 0.004));
-      samples[i] = (0.28 * impact + 0.26 * wood) * attack * fade;
+      samples[i] = (0.56 * impact + 0.52 * wood) * attack * fade;
     }
   }
 
@@ -44,55 +39,4 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 }
 </script>
 
-<script>
-(() => {
-  const version = document.getElementById('app-version').textContent;
-  const check = document.getElementById('check-update');
-  const open = document.getElementById('open-update');
-  const status = document.getElementById('update-status');
-  let available;
-
-  check.onclick = async () => {
-    open.hidden = true;
-    if (!/^https?:$/.test(location.protocol)) {
-      status.textContent = 'GitHub Pages에서 앱을 열면 업데이트를 확인할 수 있습니다.';
-      return;
-    }
-
-    check.disabled = true;
-    status.textContent = '확인 중…';
-    try {
-      const url = new URL('./version.json', location.href);
-      url.searchParams.set('t', Date.now());
-      const response = await fetch(url, {cache: 'no-store', signal: AbortSignal.timeout(8000)});
-      if (!response.ok) throw Error('Version unavailable');
-      const {version: published} = await response.json();
-      if (typeof published !== 'string' || !/^\d+\.\d+\.\d+$/.test(published)) {
-        throw Error('Invalid version');
-      }
-      const currentParts = version.split('.').map(Number);
-      const difference = published.split('.').map((part, i) => Number(part) - currentParts[i]).find(n => n !== 0) || 0;
-      if (difference > 0) {
-        available = published;
-        status.textContent = `새 버전 ${published}이 있습니다.`;
-        open.hidden = false;
-      } else {
-        status.textContent = difference === 0
-          ? '최신 버전을 사용 중입니다.'
-          : `현재 버전이 게시된 버전(${published})보다 높습니다.`;
-      }
-    } catch {
-      status.textContent = '게시된 버전을 확인하지 못했습니다. 인터넷 연결과 GitHub Pages 배포 상태를 확인해 주세요.';
-    } finally {
-      check.disabled = false;
-    }
-  };
-
-  open.onclick = () => {
-    const url = new URL('./', location.href);
-    url.searchParams.set('v', available);
-    url.searchParams.set('t', Date.now());
-    location.assign(url);
-  };
-})();
-</script></html>
+</html>
