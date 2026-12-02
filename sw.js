@@ -1,4 +1,4 @@
-const CACHE = 'rebeat-app-v1';
+const CACHE = 'rebeat-app-v1.1.0';
 const FILES = ['./index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
